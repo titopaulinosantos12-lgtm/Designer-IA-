@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c3aed">
+<title>Designer IA 2.0</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Arial,sans-serif;
+}
+
+:root{
+    --primary:#7c3aed;
+    --primary2:#a855f7;
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --text:#15151c;
+    --muted:#777783;
+    --border:#e8e8ef;
+    --dark:#111116;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,input,textarea,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:0;
+}
+
+.app{
+    max-width:1200px;
+    margin:auto;
+    min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+    padding:14px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:20px;
+    font-weight:900;
+}
+
+.logo-icon{
+    width:40px;
+    height:40px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    color:white;
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    box-shadow:0 8px 20px #7c3aed40;
+}
+
+.header-actions{
+    display:flex;
+    gap:8px;
+}
+
+.icon-btn{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:#f0eff5;
+}
+
+/* MAIN */
+
+main{
+    padding:25px 18px 100px;
+}
+
+.hero{
+    background:
+    radial-gradient(circle at 90% 10%,#c084fc55,transparent 30%),
+    linear-gradient(135deg,#17121f,#3b1768);
+    color:white;
+    border-radius:25px;
+    padding:30px 22px;
+    margin-bottom:25px;
+    overflow:hidden;
+}
+
+.hero small{
+    opacity:.75;
+}
+
+.hero h1{
+    font-size:32px;
+    margin:10px 0;
+}
+
+.hero p{
+    color:#ddd4ea;
+    line-height:1.5;
+}
+
+.ai-box{
+    margin-top:20px;
+    background:white;
+    border-radius:17px;
+    padding:8px;
+    display:flex;
+    gap:8px;
+}
+
+.ai-box input{
+    flex:1;
+    border:0;
+    outline:none;
+    padding:12px;
+    color:#222;
+}
+
+.primary{
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    color:white;
+    padding:13px 18px;
+    border-radius:12px;
+    font-weight:800;
+    box-shadow:0 8px 20px #7c3aed35;
+}
+
+.section{
+    margin-top:28px;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+.section-head h2{
+    font-size:20px;
+}
+
+.section-head button{
+    background:none;
+    color:var(--primary);
+    font-weight:700;
+}
+
+/* QUICK ACTIONS */
+
+.actions{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.action{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:18px 10px;
+    border-radius:18px;
+    text-align:center;
+    transition:.2s;
+}
+
+.action:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px #0000000d;
+}
+
+.action-icon{
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.action span{
+    font-size:13px;
+    font-weight:700;
+}
+
+/* TEMPLATES */
+
+.templates{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:5px;
+}
+
+.template{
+    min-width:150px;
+    height:190px;
+    border-radius:18px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+    box-shadow:0 8px 20px #00000012;
+}
+
+.template-content{
+    height:100%;
+    padding:16px;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+}
+
+.template h3{
+    font-size:18px;
+}
+
+.template p{
+    font-size:11px;
+    opacity:.85;
+}
+
+.t1{background:linear-gradient(145deg,#111,#d97706);}
+.t2{background:linear-gradient(145deg,#171717,#b91c1c);}
+.t3{background:linear-gradient(145deg,#1e1b4b,#7c3aed);}
+.t4{background:linear-gradient(145deg,#064e3b,#10b981);}
+.t5{background:linear-gradient(145deg,#172554,#2563eb);}
+
+/* PROJECTS */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.project{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.project-preview{
+    height:170px;
+    display:grid;
+    place-items:center;
+    color:white;
+    font-size:25px;
+    font-weight:900;
+}
+
+.project-info{
+    padding:12px;
+}
+
+.project-info strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+.project-info small{
+    color:var(--muted);
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+    position:fixed;
+    z-index:200;
+    bottom:12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(94%,600px);
+    background:#17171d;
+    color:white;
+    border-radius:22px;
+    padding:10px;
+    display:flex;
+    justify-content:space-around;
+    box-shadow:0 15px 40px #0005;
+}
+
+.nav-item{
+    background:none;
+    color:#aaa;
+    padding:8px 14px;
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    font-size:10px;
+}
+
+.nav-item.active{
+    background:#7c3aed;
+    color:white;
+}
+
+.nav-item b{
+    font-size:18px;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:#0008;
+    z-index:500;
+    display:none;
+    align-items:flex-end;
+    justify-content:center;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-card{
+    background:white;
+    width:min(100%,700px);
+    max-height:92vh;
+    overflow:auto;
+    border-radius:28px 28px 0 0;
+    padding:22px;
+    animation:up .25s ease;
+}
+
+@keyframes up{
+    from{transform:translateY(100%);}
+    to{transform:translateY(0);}
+}
+
+.modal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    background:#eee;
+}
+
+.form-group{
+    margin-bottom:16px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:13px;
+    outline:none;
+    background:#fafafd;
+}
+
+.form-group textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+/* GENERATOR */
+
+.loading{
+    display:none;
+    text-align:center;
+    padding:20px;
+}
+
+.spinner{
+    width:35px;
+    height:35px;
+    border:4px solid #ddd;
+    border-top-color:var(--primary);
+    border-radius:50%;
+    animation:spin .7s linear infinite;
+    margin:auto auto 10px;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+.result{
+    display:none;
+}
+
+.design-preview{
+    width:100%;
+    aspect-ratio:4/5;
+    border-radius:20px;
+    padding:25px;
+    color:white;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+    background:linear-gradient(145deg,#171717,#7c3aed);
+}
+
+.design-preview:after{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    background:#ffffff15;
+    right:-60px;
+    top:-50px;
+}
+
+.design-preview h2{
+    font-size:34px;
+    position:relative;
+    z-index:2;
+}
+
+.design-preview p{
+    margin:12px 0;
+    position:relative;
+    z-index:2;
+}
+
+.badge{
+    display:inline-block;
+    background:#ffffff22;
+    padding:8px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+/* UPLOAD */
+
+.upload{
+    border:2px dashed #cfcfd8;
+    border-radius:17px;
+    padding:25px;
+    text-align:center;
+    color:var(--muted);
+}
+
+.upload input{
+    display:none;
+}
+
+/* DARK */
+
+body.dark{
+    --bg:#0d0d11;
+    --card:#17171d;
+    --text:#fff;
+    --muted:#aaa;
+    --border:#292931;
+}
+
+body.dark header{
+    background:#111116ee;
+}
+
+body.dark .ai-box,
+body.dark .project,
+body.dark .action,
+body.dark .modal-card{
+    background:#17171d;
+}
+
+body.dark .ai-box input,
+body.dark .form-group input,
+body.dark .form-group textarea,
+body.dark .form-group select{
+    background:#111116;
+    color:white;
+}
+
+body.dark .icon-btn,
+body.dark .close{
+    background:#292931;
+    color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+    .actions{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .projects{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .project-preview{
+        height:140px;
+    }
+
+    .hero h1{
+        font-size:27px;
+    }
+}
+
+@media(max-width:430px){
+    main{
+        padding-left:13px;
+        padding-right:13px;
+    }
+
+    .projects{
+        grid-template-columns:1fr;
+    }
+
+    .project-preview{
+        height:180px;
+    }
+
+    .ai-box{
+        flex-direction:column;
+    }
+
+    .ai-box button{
+        width:100%;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <span>Designer IA</span>
+    </div>
+
+    <div class="header-actions">
+        <button class="icon-btn" onclick="toggleDark()">🌙</button>
+        <button class="icon-btn" onclick="openModal('profileModal')">👤</button>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <small>DESIGNER IA 2.0</small>
+
+    <h1>Transforme ideias em designs incríveis.</h1>
+
+    <p>
+        Descreva o design que imagina e prepare uma criação profissional
+        em poucos segundos.
+    </p>
+
+    <div class="ai-box">
+        <input id="quickPrompt"
+               placeholder="Ex.: Cria um flyer para uma barbearia...">
+
+        <button class="primary" onclick="generateQuick()">
+            ✨ Criar
+        </button>
+    </div>
+
+</section>
+
+<section class="section">
+
+<div class="section-head">
+    <h2>⚡ Criar rapidamente</h2>
+</div>
+
+<div class="actions">
+
+    <button class="action" onclick="openGenerator('Panfleto')">
+        <div class="action-icon">🖼️</div>
+        <span>Panfleto</span>
+    </button>
+
+    <button class="action" onclick="openGenerator('Logotipo')">
+        <div class="action-icon">🎨</div>
+        <span>Logotipo</span>
+    </button>
+
+    <button class="action" onclick="openGenerator('Instagram')">
+        <div class="action-icon">📱</div>
+        <span>Instagram</span>
+    </button>
+
+    <button class="action" onclick="openGenerator('Cartão')">
+        <div class="action-icon">💳</div>
+        <span>Cartão</span>
+    </button>
+
+    <button class="action" onclick="openGenerator('Convite')">
+        <div class="action-icon">🎉</div>
+        <span>Convite</span>
+    </button>
+
+    <button class="action" onclick="openGenerator('Capa Musical')">
+        <div class="action-icon">🎵</div>
+        <span>Capa Musical</span>
+    </button>
+
+    <button class="action" onclick="openGenerator('Banner')">
+        <div class="action-icon">📐</div>
+        <span>Banner</span>
+    </button>
+
+    <button class="action" onclick="openGenerator('WhatsApp')">
+        <div class="action-icon">💬</div>
+        <span>WhatsApp</span>
+    </button>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="section-head">
+    <h2>🔥 Modelos populares</h2>
+    <button onclick="openModal('templatesModal')">Ver todos</button>
+</div>
+
+<div class="templates">
+
+    <div class="template t1" onclick="useTemplate('Barbearia')">
+        <div class="template-content">
+            <h3>BARBEARIA</h3>
+            <p>Promoção especial</p>
+        </div>
+    </div>
+
+    <div class="template t2" onclick="useTemplate('Restaurante')">
+        <div class="template-content">
+            <h3>RESTAURANTE</h3>
+            <p>Menu especial</p>
+        </div>
+    </div>
+
+    <div class="template t3" onclick="useTemplate('Evento')">
+        <div class="template-content">
+            <h3>EVENTO</h3>
+            <p>Grande celebração</p>
+        </div>
+    </div>
+
+    <div class="template t4" onclick="useTemplate('Negócio')">
+        <div class="template-content">
+            <h3>NEGÓCIO</h3>
+            <p>Publicidade</p>
+        </div>
+    </div>
+
+    <div class="template t5" onclick="useTemplate('Social Media')">
+        <div class="template-content">
+            <h3>SOCIAL</h3>
+            <p>Post profissional</p>
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="section-head">
+    <h2>📁 Projetos recentes</h2>
+    <button>Ver todos</button>
+</div>
+
+<div class="projects">
+
+    <div class="project">
+        <div class="project-preview t1">
+            BLACK<br>STYLE
+        </div>
+        <div class="project-info">
+            <strong>Black Style</strong>
+            <small>Hoje • Panfleto</small>
+        </div>
+    </div>
+
+    <div class="project">
+        <div class="project-preview t3">
+            EVENT<br>2026
+        </div>
+        <div class="project-info">
+            <strong>Evento 2026</strong>
+            <small>Ontem • Cartaz</small>
+        </div>
+    </div>
+
+    <div class="project">
+        <div class="project-preview t4">
+            MEU<br>NEGÓCIO
+        </div>
+        <div class="project-info">
+            <strong>Meu Negócio</strong>
+            <small>25 Ago • Publicidade</small>
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+
+<button class="nav-item active">
+    <b>⌂</b>
+    Início
+</button>
+
+<button class="nav-item" onclick="openGenerator()">
+    <b>＋</b>
+    Criar
+</button>
+
+<button class="nav-item" onclick="openModal('templatesModal')">
+    <b>◈</b>
+    Modelos
+</button>
+
+<button class="nav-item">
+    <b>▣</b>
+    Projetos
+</button>
+
+<button class="nav-item" onclick="openModal('profileModal')">
+    <b>●</b>
+    Perfil
+</button>
+
+</nav>
+
+</div>
+
+
+<!-- GENERATOR MODAL -->
+
+<div class="modal" id="generatorModal">
+
+<div class="modal-card">
+
+<div class="modal-head">
+    <div>
+        <h2>✨ Criar com IA</h2>
+        <small>Descreva o design que deseja.</small>
+    </div>
+
+    <button class="close" onclick="closeModal('generatorModal')">✕</button>
+</div>
+
+<div class="form-group">
+<label>Tipo de design</label>
+
+<select id="designType">
+    <option>Panfleto</option>
+    <option>Logotipo</option>
+    <option>Instagram</option>
+    <option>Cartão</option>
+    <option>Convite</option>
+    <option>Capa Musical</option>
+    <option>Banner</option>
+    <option>WhatsApp</option>
+</select>
+
+</div>
+
+<div class="form-group">
+<label>Nome da marca/empresa</label>
+
+<input id="brandName"
+       placeholder="Ex.: Black Style">
+
+</div>
+
+<div class="form-group">
+<label>Descreva o seu design</label>
+
+<textarea id="designPrompt"
+placeholder="Ex.: Quero um panfleto moderno para uma barbearia, com promoção de corte masculino por 2.500 Kz..."></textarea>
+
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Estilo</label>
+
+<select id="style">
+<option>Moderno</option>
+<option>Premium</option>
+<option>Minimalista</option>
+<option>Elegante</option>
+<option>Luxuoso</option>
+<option>Chamativo</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Formato</label>
+
+<select id="format">
+<option>Instagram 1080x1350</option>
+<option>Story 1080x1920</option>
+<option>WhatsApp Status</option>
+<option>A4</option>
+<option>Quadrado 1080x1080</option>
+</select>
+</div>
+
+</div>
+
+<div class="form-group">
+
+<label>Imagem principal</label>
+
+<label class="upload">
+
+    📷 Clique para adicionar uma imagem
+
+    <input type="file"
+           id="imageInput"
+           accept="image/*"
+           onchange="previewImage(event)">
+
+</label>
+
+</div>
+
+<button class="primary"
+        style="width:100%"
+        onclick="generateDesign()">
+
+✨ GERAR DESIGN COM IA
+
+</button>
+
+<div class="loading" id="loading">
+
+<div class="spinner"></div>
+
+<strong>A IA está preparando o seu design...</strong>
+
+</div>
+
+<div class="result" id="result">
+
+<br>
+
+<div class="design-preview" id="designPreview">
+
+<span class="badge">DESIGNER IA</span>
+
+<h2 id="previewTitle">BLACK STYLE</h2>
+
+<p id="previewText">
+Design profissional criado com inteligência artificial.
+</p>
+
+<strong id="previewPrice">2.500 Kz</strong>
+
+</div>
+
+<br>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+
+<button class="primary" onclick="downloadDesign()">
+📥 Exportar
+</button>
+
+<button class="primary" onclick="saveDesign()">
+💾 Guardar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TEMPLATES MODAL -->
+
+<div class="modal" id="templatesModal">
+
+<div class="modal-card">
+
+<div class="modal-head">
+    <h2>🎨 Todos os modelos</h2>
+    <button class="close"
+            onclick="closeModal('templatesModal')">✕</button>
+</div>
+
+<div class="actions">
+
+<button class="action" onclick="useTemplate('Barbearia')">
+🧔<br>Barbearia
+</button>
+
+<button class="action" onclick="useTemplate('Restaurante')">
+🍽️<br>Restaurante
+</button>
+
+<button class="action" onclick="useTemplate('Moda')">
+👕<br>Moda
+</button>
+
+<button class="action" onclick="useTemplate('Música')">
+🎵<br>Música
+</button>
+
+<button class="action" onclick="useTemplate('Evento')">
+🎉<br>Eventos
+</button>
+
+<button class="action" onclick="useTemplate('Escola')">
+🎓<br>Escola
+</button>
+
+<button class="action" onclick="useTemplate('Imobiliária')">
+🏠<br>Imobiliária
+</button>
+
+<button class="action" onclick="useTemplate('Negócio')">
+💼<br>Negócios
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PROFILE -->
+
+<div class="modal" id="profileModal">
+
+<div class="modal-card">
+
+<div class="modal-head">
+
+<h2>👤 Meu Perfil</h2>
+
+<button class="close"
+onclick="closeModal('profileModal')">✕</button>
+
+</div>
+
+<div style="text-align:center;padding:15px">
+
+<div style="font-size:60px">👨🏾‍🎨</div>
+
+<h2>Designer IA</h2>
+
+<p style="color:var(--muted)">
+Plano gratuito
+</p>
+
+<br>
+
+<div style="background:#f3e8ff;padding:18px;border-radius:17px">
+
+<strong>✨ Créditos de IA</strong>
+
+<h2 style="color:var(--primary);margin:8px">
+10 créditos
+</h2>
+
+<button class="primary">
+⭐ Tornar PRO
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* MODALS */
+
+function openModal(id){
+    document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id){
+    document.getElementById(id).classList.remove("show");
+}
+
+
+/* DARK MODE */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark")
+    );
+
+}
+
+if(localStorage.getItem("darkMode")==="true"){
+    document.body.classList.add("dark");
+}
+
+
+/* GENERATOR */
+
+function openGenerator(type){
+
+    openModal("generatorModal");
+
+    if(type){
+        document.getElementById("designType").value=type;
+    }
+
+}
+
+function generateQuick(){
+
+    const prompt=document.getElementById("quickPrompt").value.trim();
+
+    if(!prompt){
+        alert("Escreva primeiro o que deseja criar.");
+        return;
+    }
+
+    openGenerator();
+
+    document.getElementById("designPrompt").value=prompt;
+
+    generateDesign();
+
+}
+
+
+function generateDesign(){
+
+    const brand=
+        document.getElementById("brandName").value ||
+        "MINHA MARCA";
+
+    const prompt=
+        document.getElementById("designPrompt").value ||
+        "Design profissional e moderno";
+
+    const type=
+        document.getElementById("designType").value;
+
+    document.getElementById("loading").style.display="block";
+
+    document.getElementById("result").style.display="none";
+
+    setTimeout(()=>{
+
+        document.getElementById("loading").style.display="none";
+
+        document.getElementById("result").style.display="block";
+
+        document.getElementById("previewTitle").textContent=
+            brand.toUpperCase();
+
+        document.getElementById("previewText").textContent=
+            prompt;
+
+        document.getElementById("previewPrice").textContent=
+            type==="Panfleto" ? "A PARTIR DE 2.500 Kz" : "DESIGN PROFISSIONAL";
+
+    },1800);
+
+}
+
+
+/* IMAGE */
+
+function previewImage(event){
+
+    const file=event.target.files[0];
+
+    if(!file) return;
+
+    const reader=new FileReader();
+
+    reader.onload=function(e){
+
+        const preview=document.getElementById("designPreview");
+
+        preview.style.backgroundImage=
+            `linear-gradient(#0007,#0007),url('${e.target.result}')`;
+
+        preview.style.backgroundSize="co
